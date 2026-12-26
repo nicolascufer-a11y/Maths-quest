@@ -1,0 +1,28 @@
+MATHS QUEST 5ÈME — APPLICATION ANDROID
+=======================================
+
+CETTE APPLICATION N'A BESOIN D'AUCUNE PERMISSION INTERNET : tout fonctionne hors-ligne.
+
+--- Méthode A : compiler l'APK gratuitement avec GitHub (recommandée) ---
+1. Crée un compte gratuit sur https://github.com
+2. Clique sur "New repository", nomme-le maths-quest, puis "Create repository"
+3. Clique sur "uploading an existing file", glisse-dépose TOUS les fichiers de ce zip
+   (y compris le dossier .github — pense à l'uploader depuis cette fenêtre web,
+   elle crée les dossiers automatiquement), puis "Commit changes"
+4. Attends ~5 minutes : GitHub compile tout seul (onglet "Actions")
+5. Clique sur la dernière execution verts, descends jusqu'à "Artifacts"
+   en bas de page : télécharge "MathsQuest5-apk" → c'est ta APK !
+6. Envoie-toi le zip par mail/message, ouvre-le sur la tablette/téléphone Android,
+   autorise une fois "Installer des applications inconnues", installe. ✓
+
+--- Méthode B : avec Android Studio (si tu en as un) ---
+1. Ouvre Android Studio → "Open" → choisis le dossier MathsQuestAndroid
+2. Laisse-le télécharger Gradle (quelques minutes, une seule fois)
+3. Menu Build → Build Bundle(s) / APK(s) → Build APK(s)
+4. L'APK est dans app/build/outputs/apk/debug/
+
+--- Méthode C (sans rien compiler) : version web installable ---
+Utilise le zip "maths-quest-pwa.zip" hébergé sur GitHub Pages :
+Chrome propose alors "Installer l'application" automatiquement.
+
+Bonne révision ! 🚀

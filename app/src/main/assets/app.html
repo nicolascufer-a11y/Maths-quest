@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🚀 Maths Quest 5ème</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--card2:#273449;--txt:#e2e8f0;--mut:#94a3b8;--ok:#22c55e;--ko:#ef4444;--gold:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#0f172a 0%,#1a1040 60%,#0f172a 100%);color:var(--txt);min-height:100vh}
+header{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.92);backdrop-filter:blur(8px);border-bottom:1px solid #334155;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .logo{font-weight:800;font-size:1.15em;cursor:pointer;background:linear-gradient(90deg,#60a5fa,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{background:var(--card);border:1px solid #334155;border-radius:999px;padding:5px 12px;font-size:.85em;white-space:nowrap}
+.pill b{color:var(--gold)}
+main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+section.page{display:none}
+section.page.on{display:block;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:1.5em;margin-bottom:4px}
+h2{font-size:1.2em;margin:18px 0 10px}
+.sub{color:var(--mut);margin-bottom:16px;font-size:.95em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid #334155;border-radius:18px;padding:18px;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card .big{font-size:2em}
+.card h3{margin:6px 0 4px;font-size:1.05em}
+.card p{color:var(--mut);font-size:.85em;line-height:1.35}
+.bar{height:8px;background:#334155;border-radius:99px;margin-top:12px;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#4ade80)}
+.badge-done{position:absolute;top:10px;right:12px;font-size:1.2em}
+.btn{display:inline-block;background:linear-gradient(90deg,#3b82f6,#8b5cf6);color:#fff;border:none;border-radius:12px;padding:11px 20px;font-size:1em;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:var(--card);border:1px solid #475569;color:var(--txt)}
+.btn.ok{background:linear-gradient(90deg,#16a34a,#22c55e)}
+.btn.warn{background:linear-gradient(90deg,#d97706,#f59e0b)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{background:var(--card);border:2px solid #334155;border-radius:14px;padding:14px 16px;font-size:1em;color:var(--txt);cursor:pointer;text-align:left;transition:border-color .1s}
+.opt:hover{border-color:#60a5fa}
+.opt.good{border-color:var(--ok);background:rgba(34,197,94,.15)}
+.opt.bad{border-color:var(--ko);background:rgba(239,68,68,.15)}
+.opt:disabled{cursor:default}
+.expl{background:var(--card2);border-left:4px solid #60a5fa;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:.95em;line-height:1.45;display:none}
+.fiche{background:var(--card);border:1px solid #334155;border-radius:18px;padding:20px}
+.fiche li{margin:10px 0 10px 20px;line-height:1.5}
+.fiche b{color:#fbbf24}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tab{background:var(--card);border:1px solid #334155;color:var(--txt);border-radius:12px;padding:9px 16px;cursor:pointer;font-size:.95em}
+.tab.on{background:linear-gradient(90deg,#3b82f6,#8b5cf6);border-color:transparent;font-weight:600}
+.qbox{background:var(--card);border:1px solid #334155;border-radius:18px;padding:20px}
+.qbox .q{font-size:1.12em;font-weight:600;line-height:1.4;margin-bottom:6px}
+.mut{color:var(--mut);font-size:.85em}
+.progress-quiz{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.dot{width:26px;height:8px;border-radius:99px;background:#334155}
+.dot.ok{background:var(--ok)}.dot.ko{background:var(--ko)}.dot.now{background:#60a5fa}
+input[type=text]{background:var(--card2);border:2px solid #475569;border-radius:12px;color:var(--txt);padding:12px 14px;font-size:1em;width:100%;max-width:340px}
+input[type=text]:focus{outline:none;border-color:#60a5fa}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:12px 22px;border-radius:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:99;display:none}
+.toast.ko{background:#dc2626}
+.hpwrap{background:var(--card);border:1px solid #334155;border-radius:18px;padding:16px;margin-bottom:14px}
+.hpbar{height:16px;background:#334155;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.hpbar>i{display:block;height:100%;transition:width .4s ease;border-radius:99px}
+.hpbar.mon>i{background:linear-gradient(90deg,#dc2626,#f87171)}
+.hpbar.jou>i{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.timer{font-size:1.6em;font-weight:800;color:var(--gold);text-align:center;margin:8px 0}
+.center{text-align:center}
+.score-big{font-size:2.6em;font-weight:800;text-align:center;margin:10px 0}
+.rankup{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:100}
+.rankup .box{background:var(--card);border:2px solid var(--gold);border-radius:20px;padding:34px;text-align:center;max-width:400px;margin:16px}
+@media (max-width:560px){h1{font-size:1.25em}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" onclick="go('home')">🚀 Maths Quest 5ème</div>
+  <div style="flex:1"></div>
+  <div class="pill">⭐ <b id="h-xp">0</b> XP</div>
+  <div class="pill">🔥 <b id="h-streak">0</b> j</div>
+  <div class="pill">🎖️ <b id="h-rank">Apprenti</b></div>
+</header>
+<main>
+  <section class="page" id="page-home"></section>
+  <section class="page" id="page-domain"></section>
+  <section class="page" id="page-chapter"></section>
+  <section class="page" id="page-quiz"></section>
+  <section class="page" id="page-speed"></section>
+  <section class="page" id="page-battle"></section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="rankup" id="rankup"><div class="box"><div style="font-size:3em">🏆</div><h2>Nouveau grade débloqué !</h2><p id="rankup-name" style="margin:10px 0;color:var(--gold);font-size:1.3em;font-weight:700"></p><button class="btn" onclick="document.getElementById('rankup').style.display='none'">Génial ! 🎉</button></div></div>
+
+<script>
+"use strict";
+const DATA = [
+ {
+  "id": "calculs",
+  "emoji": "🔢",
+  "name": "Nombres et calculs",
+  "color": "#ff6b6b",
+  "desc": "Opérations, relatifs, fractions, puissances, calcul littéral",
+  "chapters": [
+   {
+    "id": "oper",
+    "emoji": "➕",
+    "title": "Opérations & priorités",
+    "fiche": [
+     "Priorités : d'abord les <b>parenthèses</b>, puis les <b>multiplications et divisions</b>, enfin les <b>additions et soustractions</b>. Exemple : 3 + 4 × 2 = 3 + 8 = 11.",
+     "Une <b>somme</b> est formée de <b>termes</b> (5 + 3), un <b>produit</b> de <b>facteurs</b> (5 × 3).",
+     "<b>Distributivité simple</b> : k × (a + b) = k×a + k×b. Exemple : 7×8 + 7×2 = 7×(8+2) = 7×10 = 70.",
+     "Multiplier par 10, 100, 1000 décale la virgule vers la droite ; diviser, vers la gauche. Exemple : 40 × 0,03 = 1,2.",
+     "Diviser par un décimal : on supprime la virgule dans le diviseur ET dans le dividende. Exemple : 48 ÷ 0,6 = 480 ÷ 6 = 80.",
+     "Toujours <b>estimer</b> le résultat pour vérifier qu'il est plausible avant de rendre ta copie !"
+    ],
+    "quiz": [
+     {
+      "q": "Calcule : 3 + 4 × 2",
+      "c": [
+       "14",
+       "11",
+       "10",
+       "9"
+      ],
+      "a": 1,
+      "e": "On fait la multiplication d'abord : 4 × 2 = 8, puis 3 + 8 = 11."
+     },
+     {
+      "q": "Calcule : (3 + 4) × 2",
+      "c": [
+       "14",
+       "10",
+       "9",
+       "21"
+      ],
+      "a": 0,
+      "e": "Les parenthèses d'abord : 3 + 4 = 7, puis 7 × 2 = 14."
+     },
+     {
+      "q": "Dans le produit 5 × 8, les nombres 5 et 8 s'appellent...",
+      "c": [
+       "des termes",
+       "des quotients",
+       "des facteurs",
+       "des sommes"
+      ],
+      "a": 2,
+      "e": "Dans un produit, on appelle les nombres des facteurs."
+     },
+     {
+      "q": "Calcule : 40 × 0,03",
+      "c": [
+       "12",
+       "0,12",
+       "120",
+       "1,2"
+      ],
+      "a": 3,
+      "e": "40 × 3 = 120, puis on enlève les virgules : 40 × 0,03 = 1,2."
+     },
+     {
+      "q": "Calcule : 0,6 × 7",
+      "c": [
+       "4,2",
+       "42",
+       "0,42",
+       "14"
+      ],
+      "a": 0,
+      "e": "6 × 7 = 42, puis une virgule : 4,2."
+     },
+     {
+      "q": "Calcule : 48 ÷ 0,6",
+      "c": [
+       "8",
+       "800",
+       "80",
+       "4,8"
+      ],
+      "a": 2,
+      "e": "On multiplie haut et bas par 10 : 480 ÷ 6 = 80."
+     },
+     {
+      "q": "Lequel est égal à 7 × 10 ?",
+      "c": [
+       "7 × 8 + 2",
+       "7 × 8 + 7 × 2",
+       "7 + 8 × 10",
+       "7 × 8 × 2"
+      ],
+      "a": 1,
+      "e": "Distributivité : 7×8 + 7×2 = 7×(8+2) = 7×10."
+     },
+     {
+      "q": "Calcule : 2,7 + 1,4",
+      "c": [
+       "3,11",
+       "4,1",
+       "3,9",
+       "4,01"
+      ],
+      "a": 1,
+      "e": "On aligne les virgules : 2,7 + 1,4 = 4,1."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "Je pense à un nombre. Je le multiplie par 3, j'ajoute 5, et j'obtiens 26. Quel nombre ai-je pensé ?",
+      "hint": "Fais le calcul inverse : 26 − 5, puis divise par 3.",
+      "ans": [
+       "7",
+       "sept"
+      ]
+     },
+     {
+      "q": "Je suis le résultat du calcul 12 + 8 ÷ 4. Attention aux priorités ! Qui suis-je ?",
+      "hint": "La division passe avant l'addition : 8 ÷ 4 = 2, puis...",
+      "ans": [
+       "14",
+       "quatorze"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "divis",
+    "emoji": "🔍",
+    "title": "Divisibilité, multiples & diviseurs",
+    "fiche": [
+     " divisible par <b>2</b> : se termine par 0, 2, 4, 6 ou 8. Par <b>5</b> : se termine par 0 ou 5. Par <b>10</b> : se termine par 0.",
+     "Divisible par <b>3</b> (ou <b>9</b>) : la <b>somme des chiffres</b> est un multiple de 3 (ou de 9). Exemple : 213 → 2+1+3 = 6 → divisible par 3.",
+     "<b>Division euclidienne</b> : 17 = 3 × 5 + 2 → le quotient vaut 3 et le reste 2. Le reste est toujours plus petit que le diviseur.",
+     "b est <b>diviseur</b> de a si a = b × k avec k entier. Alors a est un <b>multiple</b> de b. Exemple : 21 = 3 × 7, donc 21 est multiple de 7 et 3 est diviseur de 21.",
+     "Utilise les tables de multiplication pour décomposer : 24 = 4 × 6 = 3 × 8 = 2 × 12."
+    ],
+    "quiz": [
+     {
+      "q": "Lequel est divisible par 3 ?",
+      "c": [
+       "215",
+       "213",
+       "214",
+       "212"
+      ],
+      "a": 1,
+      "e": "2 + 1 + 3 = 6, qui est divisible par 3. Donc 213 l'est aussi."
+     },
+     {
+      "q": "126 est-il divisible par 9 ?",
+      "c": [
+       "Oui, car 1+2+6 = 9",
+       "Oui, car il se termine par 6",
+       "Non",
+       "Oui, car il est pair"
+      ],
+      "a": 0,
+      "e": "La somme des chiffres est 1 + 2 + 6 = 9, donc 126 est divisible par 9."
+     },
+     {
+      "q": "Dans la division 47 ÷ 5, le quotient et le reste sont :",
+      "c": [
+       "8 et 7",
+       "9 et 2",
+       "8 et 2",
+       "9 et 3"
+      ],
+      "a": 1,
+      "e": "5 × 9 = 45 et 47 − 45 = 2. Le reste (2) est bien plus petit que 5."
+     },
+     {
+      "q": "Lequel est un diviseur de 36 ?",
+      "c": [
+       "8",
+       "7",
+       "9",
+       "5"
+      ],
+      "a": 2,
+      "e": "36 = 4 × 9, donc 9 divise 36."
+     },
+     {
+      "q": "60 = 2 × ...",
+      "c": [
+       "20",
+       "30",
+       "32",
+       "25"
+      ],
+      "a": 1,
+      "e": "60 ÷ 2 = 30."
+     },
+     {
+      "q": "Lequel est divisible à la fois par 2 et par 5 ?",
+      "c": [
+       "70",
+       "45",
+       "22",
+       "15"
+      ],
+      "a": 0,
+      "e": "Il faut se terminer par 0 : seul 70 convient (il est pair ET se termine par 0)."
+     },
+     {
+      "q": "Vrai ou faux : 1 est un diviseur de tous les entiers naturels.",
+      "c": [
+       "Faux",
+       "Vrai",
+       "Seulement des pairs",
+       "Seulement des multiples de 5"
+      ],
+      "a": 1,
+      "e": "Tout entier = 1 × lui-même, donc 1 divise tout."
+     },
+     {
+      "q": "21 = 3 × 7. Peut-on dire que 21 est un multiple de 7 ?",
+      "c": [
+       "Non",
+       "Oui",
+       "Seulement un jour sur deux",
+       "On ne peut pas savoir"
+      ],
+      "a": 1,
+      "e": "21 = 7 × 3 : 21 est bien un multiple de 7, et 7 est un diviseur de 21."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "Je suis un nombre entre 40 et 50, divisible par 2 et par 3, et la somme de mes chiffres vaut 12. Qui suis-je ?",
+      "hint": "Entre 40 et 50, les multiples de 6 sont... calcule la somme de leurs chiffres !",
+      "ans": [
+       "48",
+       "quarante huit",
+       "quarante-huit"
+      ]
+     },
+     {
+      "q": "Je suis le quotient de la division euclidienne de 100 par 7. Qui suis-je ?",
+      "hint": "7 × 14 = 98, il n'y a plus assez pour faire 7...",
+      "ans": [
+       "14",
+       "quatorze"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "relatifs",
+    "emoji": "🌡️",
+    "title": "Nombres relatifs",
+    "fiche": [
+     "Un <b>nombre relatif</b> est précédé d'un signe : + ou −. Exemples : −7 ; +3,5. Le nombre <b>0</b> n'est ni positif ni négatif.",
+     "L'<b>opposé</b> de a est −a : même distance de 0, mais de l'autre côté. L'opposé de −9 est 9. Et a + (−a) = 0.",
+     "La <b>valeur absolue</b> d'un nombre, c'est sa <b>distance à 0</b> (toujours positive). |−6| = 6.",
+     "Mêmes signes : j'additionne les valeurs absolues et je garde le signe. −2 + (−3) = −5.",
+     "Signes contraires : je fais la <b>différence</b> des valeurs absolues et je garde le signe du nombre le plus « gros ». Exemple : −8 + 5 = −3.",
+     "Sur une droite graduée, un nombre à <b>droite</b> est plus grand : −5 < −0,5 < 0 < 2. Les relatifs servent pour les températures, altitudes, crédits..."
+    ],
+    "quiz": [
+     {
+      "q": "L'opposé de −9 est :",
+      "c": [
+       "9",
+       "−9",
+       "0",
+       "1/9"
+      ],
+      "a": 0,
+      "e": "L'opposé est à la même distance de 0 mais de l'autre côté : +9."
+     },
+     {
+      "q": "La valeur absolue de −6 est :",
+      "c": [
+       "−6",
+       "0",
+       "6",
+       "1/6"
+      ],
+      "a": 2,
+      "e": "C'est la distance à 0 : elle est toujours positive, donc 6."
+     },
+     {
+      "q": "Calcule : −7 + 12",
+      "c": [
+       "−5",
+       "5",
+       "19",
+       "−19"
+      ],
+      "a": 1,
+      "e": "Signes contraires : 12 − 7 = 5, et le signe du plus grand (12) est positif : +5."
+     },
+     {
+      "q": "Calcule : −8 − 5",
+      "c": [
+       "3",
+       "−3",
+       "−13",
+       "13"
+      ],
+      "a": 2,
+      "e": "Mêmes signes (négatif) : 8 + 5 = 13 et on garde le signe − : −13."
+     },
+     {
+      "q": "Lequel est le plus grand : −5 ; −0,5 ; −3 ; −10 ?",
+      "c": [
+       "−5",
+       "−0,5",
+       "−3",
+       "−10"
+      ],
+      "a": 1,
+      "e": "−0,5 est le plus proche de 0 : c'est le plus grand. (Sur une droite, le plus à droite gagne !)"
+     },
+     {
+      "q": "Il fait −4 °C. La température monte de 9 °C. Quelle est la nouvelle température ?",
+      "c": [
+       "−13 °C",
+       "5 °C",
+       "−5 °C",
+       "13 °C"
+      ],
+      "a": 1,
+      "e": "−4 + 9 = 5 : il fait 5 °C."
+     },
+     {
+      "q": "Calcule : −15 + 8",
+      "c": [
+       "7",
+       "−7",
+       "23",
+       "−23"
+      ],
+      "a": 1,
+      "e": "15 − 8 = 7 et le signe du plus grand (−15) est négatif : −7."
+     },
+     {
+      "q": "Range dans l'ordre croissant : 2 ; −6 ; 0 ; −1,5",
+      "c": [
+       "−6 ; −1,5 ; 0 ; 2",
+       "2 ; 0 ; −1,5 ; −6",
+       "−1,5 ; −6 ; 0 ; 2",
+       "0 ; −6 ; −1,5 ; 2"
+      ],
+      "a": 0,
+      "e": "Du plus petit au plus grand : −6 ; −1,5 ; 0 ; 2."
+     },
+     {
+      "q": "Le nombre 0 est :",
+      "c": [
+       "un nombre positif",
+       "un nombre négatif",
+       "ni positif ni négatif",
+       "le plus petit des relatifs"
+      ],
+      "a": 2,
+      "e": "0 est la frontière : il n'est ni positif ni négatif."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "Je suis un nombre négatif. Si tu m'ajoutes 10, je deviens −3. Qui suis-je ?",
+      "hint": "Quel nombre moins 3 fait −10 ?",
+      "ans": [
+       "-13",
+       "treize",
+       "minus 13",
+       "moins 13"
+      ]
+     },
+     {
+      "q": "Je suis un nombre relatif qui est égal à mon propre opposé. Qui suis-je ?",
+      "hint": "Qui ajoute 0 à 0 ?",
+      "ans": [
+       "0",
+       "zéro",
+       "le zero"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fractions",
+    "emoji": "🍕",
+    "title": "Fractions",
+    "fiche": [
+     "a/b se lit « a sur b » : on découpe en <b>b parts égales</b> et on prend <b>a</b> parts. Le 1/3 de 18 = 18 ÷ 3 = 6.",
+     "<b>Frations égales</b> : on multiplie ou divise le numérateur ET le dénominateur par le même nombre. 2/3 = 10/15.",
+     "<b>Même dénominateur</b> : le plus grand numérateur gagne (5/7 > 2/7). <b>Même numérateur</b> : le plus petit dénominateur gagne (1/2 > 1/3).",
+     "Addition à même dénominateur : on additionne les numérateurs, le dénominateur ne change pas. 3/5 + 4/5 = 7/5.",
+     "Dénominateurs différents : le dénominateur commun. 4/7 − 2/21 = 12/21 − 2/21 = 10/21.",
+     "Écris un nombre sous plusieurs formes : 1,2 = 12/10 = 6/5 = 1 + 1/5 = 120 %.",
+     "17/5 = 3 + 2/5 : la fraction, c'est aussi une division !"
+    ],
+    "quiz": [
+     {
+      "q": "Lequel est égal à 2/3 ?",
+      "c": [
+       "10/15",
+       "3/10",
+       "4/15",
+       "2/15"
+      ],
+      "a": 0,
+      "e": "On multiplie haut et bas par 5 : 2/3 = 10/15."
+     },
+     {
+      "q": "Laquelle est la plus grande : 2/7 ou 5/7 ?",
+      "c": [
+       "2/7",
+       "5/7",
+       "elles sont égales",
+       "on ne peut pas savoir"
+      ],
+      "a": 1,
+      "e": "Même dénominateur : 5 parts sur 7, c'est plus que 2 parts sur 7."
+     },
+     {
+      "q": "Calcule : 3/5 + 4/5",
+      "c": [
+       "7/10",
+       "7/5",
+       "7/25",
+       "1/5"
+      ],
+      "a": 1,
+      "e": "Même dénominateur : 3 + 4 = 7, donc 7/5 (= 1 + 2/5)."
+     },
+     {
+      "q": "Calcule : 1 − 2/3",
+      "c": [
+       "2/3",
+       "3/3",
+       "1/3",
+       "1/2"
+      ],
+      "a": 2,
+      "e": "1 = 3/3, donc 3/3 − 2/3 = 1/3."
+     },
+     {
+      "q": "Calcule : 4/7 − 2/21",
+      "c": [
+       "2/21",
+       "10/21",
+       "2/7",
+       "6/21"
+      ],
+      "a": 1,
+      "e": "4/7 = 12/21. Puis 12/21 − 2/21 = 10/21."
+     },
+     {
+      "q": "17/5 peut s'écrire :",
+      "c": [
+       "3 + 2/5",
+       "2 + 3/5",
+       "3 − 2/5",
+       "1 + 12/5"
+      ],
+      "a": 0,
+      "e": "17 = 3 × 5 + 2, donc 17/5 = 3 + 2/5."
+     },
+     {
+      "q": "Le 1/3 de 18 vaut :",
+      "c": [
+       "3",
+       "54",
+       "6",
+       "9"
+      ],
+      "a": 2,
+      "e": "18 ÷ 3 = 6."
+     },
+     {
+      "q": "10 % de 250 vaut :",
+      "c": [
+       "25",
+       "250",
+       "50",
+       "10"
+      ],
+      "a": 0,
+      "e": "10 % =divide par 10 : 250 ÷ 10 = 25."
+     },
+     {
+      "q": "Laquelle est la plus grande : 3/4 ou 7/18 ?",
+      "c": [
+       "7/18",
+       "3/4",
+       "égales",
+       "impossible"
+      ],
+      "a": 1,
+      "e": "3/4 est plus grand que la moitié, alors que 7/18 est moins de la moitié (9/18 = 1/2)."
+     },
+     {
+      "q": "1,2 écrit en fraction, c'est :",
+      "c": [
+       "12/5",
+       "6/5",
+       "12/100",
+       "5/6"
+      ],
+      "a": 1,
+      "e": "1,2 = 12/10 = 6/5 (en simplifiant par 2)."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "Je suis une fraction de dénominateur 9, égale à 2/3. Quel est mon numérateur ?",
+      "hint": "2/3 = ?/9 : il faut multiplier en bas par 3, alors en haut...",
+      "ans": [
+       "6",
+       "six"
+      ]
+     },
+     {
+      "q": "Je prends la moitié d'un nombre, puis j'ajoute 4 : j'obtiens 10. Quel nombre ai-je pris au départ ?",
+      "hint": "Avant d'ajouter 4, tu avais... puis dédouble.",
+      "ans": [
+       "12",
+       "douze"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "puiss",
+    "emoji": "⚡",
+    "title": "Puissances (carrés & cubes)",
+    "fiche": [
+     "n² = n × n (« n au carré »). n³ = n × n × n (« n au cube »).",
+     "Apprends les <b>carrés de 0 à 12</b> par cœur : 1 ; 4 ; 9 ; 16 ; 25 ; 36 ; 49 ; 64 ; 81 ; 100 ; 121 ; 144.",
+     "Le cube de 10 : 10³ = 1000.",
+     "L'aire d'un carré de côté n vaut n². Le volume d'un cube d'arête n vaut n³.",
+     "Exemples : 2⁵ non, mais 2² = 4, 2³ = 8, 3² = 9, 3³ = 27."
+    ],
+    "quiz": [
+     {
+      "q": "5² =",
+      "c": [
+       "10",
+       "25",
+       "125",
+       "15"
+      ],
+      "a": 1,
+      "e": "5² = 5 × 5 = 25."
+     },
+     {
+      "q": "2³ =",
+      "c": [
+       "6",
+       "8",
+       "9",
+       "3"
+      ],
+      "a": 1,
+      "e": "2³ = 2 × 2 × 2 = 8."
+     },
+     {
+      "q": "12² =",
+      "c": [
+       "124",
+       "144",
+       "120",
+       "24"
+      ],
+      "a": 1,
+      "e": "12 × 12 = 144."
+     },
+     {
+      "q": "10³ =",
+      "c": [
+       "30",
+       "100",
+       "1000",
+       "10000"
+      ],
+      "a": 2,
+      "e": "10³ = 10 × 10 × 10 = 1000."
+     },
+     {
+      "q": "3² + 4² =",
+      "c": [
+       "49",
+       "12",
+       "25",
+       "7"
+      ],
+      "a": 2,
+      "e": "9 + 16 = 25. (Attention : c'est DIFFÉRENT de (3+4)² = 49 !)"
+     },
+     {
+      "q": "Un carré a pour côté 6 cm. Son aire vaut :",
+      "c": [
+       "24 cm²",
+       "12 cm²",
+       "36 cm²",
+       "64 cm²"
+      ],
+      "a": 2,
+      "e": "Aire = 6² = 36 cm²."
+     },
+     {
+      "q": "9 × 9 × 9 s'écrit :",
+      "c": [
+       "9³",
+       "3⁹",
+       "9 × 3",
+       "9²"
+      ],
+      "a": 0,
+      "e": "On multiplie 9 par lui-même 3 fois : c'est 9 au cube."
+     },
+     {
+      "q": "Lequel est un nombre carré ?",
+      "c": [
+       "18",
+       "27",
+       "36",
+       "50"
+      ],
+      "a": 2,
+      "e": "36 = 6 × 6 : c'est le carré de 6."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "Je suis un nombre carré compris entre 50 et 80. Qui suis-je ?",
+      "hint": "Regarde la table des carrés : 7² et 8²...",
+      "ans": [
+       "64",
+       "soixante quatre",
+       "soixante-quatre"
+      ]
+     },
+     {
+      "q": "Je suis le cube de 10 diminué de 1. Qui suis-je ?",
+      "hint": "10 × 10 × 10 = 1000, puis...",
+      "ans": [
+       "999",
+       "neuf cent quatre-vingt-dix-neuf"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "litteral",
+    "emoji": "🔤",
+    "title": "Calcul littéral & équations",
+    "fiche": [
+     "Une <b>expression littérale</b> utilise des lettres : le périmètre d'un carré de côté c vaut 4c.",
+     "Par <b>substitution</b>, on remplace la lettre par un nombre : si x = 4, alors 3x + 2 = 3×4 + 2 = 14.",
+     "3x + 2 est une <b>somme</b> ; 4(x − 1) est un <b>produit</b>.",
+     "<b>Développer</b> : 3(x + 2) = 3x + 6. <b>Réduire</b> : 5x + 2x = 7x.",
+     "<b>Équation</b> : x + 7 = 12 se résout par opération inverse : x = 12 − 7 = 5. Et 6x = 42 : x = 42 ÷ 6 = 7.",
+     "<b>Tester</b> : x = 3 est-il solution de 2x + 1 = 8 ? On calcule 2×3+1 = 7 ≠ 8 → non !",
+     "Un <b>contre-exemple</b> suffit pour montrer qu'une affirmation est fausse."
+    ],
+    "quiz": [
+     {
+      "q": "Donne la valeur de 3x + 2 pour x = 4.",
+      "c": [
+       "14",
+       "26",
+       "18",
+       "12"
+      ],
+      "a": 0,
+      "e": "3 × 4 + 2 = 12 + 2 = 14."
+     },
+     {
+      "q": "Développe : 3(x + 2)",
+      "c": [
+       "3x + 2",
+       "3x + 6",
+       "x + 6",
+       "3x − 6"
+      ],
+      "a": 1,
+      "e": "On multiplie 3 par chaque terme : 3x + 6."
+     },
+     {
+      "q": "Réduis : 5x + 2x",
+      "c": [
+       "10x",
+       "7",
+       "7x",
+       "3x"
+      ],
+      "a": 2,
+      "e": "On additionne les x : 5x + 2x = 7x."
+     },
+     {
+      "q": "Résous : x + 7 = 12",
+      "c": [
+       "x = 19",
+       "x = 5",
+       "x = 84",
+       "x = 7"
+      ],
+      "a": 1,
+      "e": "Opération inverse : x = 12 − 7 = 5."
+     },
+     {
+      "q": "Résous : 6x = 42",
+      "c": [
+       "x = 6",
+       "x = 36",
+       "x = 8",
+       "x = 7"
+      ],
+      "a": 3,
+      "e": "Opération inverse : x = 42 ÷ 6 = 7."
+     },
+     {
+      "q": "x = 3 est-il solution de 2x + 1 = 8 ?",
+      "c": [
+       "Oui",
+       "Non, car 2×3+1 = 7 ≠ 8",
+       "Non, car 2×3+1 = 9",
+       "On ne peut pas savoir"
+      ],
+      "a": 1,
+      "e": "On remplace : 2 × 3 + 1 = 7, et 7 ≠ 8. Donc non."
+     },
+     {
+      "q": "L'expression 4(x − 1) est :",
+      "c": [
+       "une somme",
+       "un produit",
+       "une équation",
+       "une fraction"
+      ],
+      "a": 1,
+      "e": "Il y a une multiplication entre 4 et la parenthèse : c'est un produit."
+     },
+     {
+      "q": "Le périmètre d'un carré de côté c est :",
+      "c": [
+       "c + 4",
+       "c²",
+       "4c",
+       "c − 4"
+      ],
+      "a": 2,
+      "e": "On additionne 4 côtés égaux : c + c + c + c = 4c."
+     },
+     {
+      "q": "« Un nombre x augmenté de 5, puis le tout doublé » s'écrit :",
+      "c": [
+       "2x + 5",
+       "2(x + 5)",
+       "x + 10 seulement",
+       "2x − 5"
+      ],
+      "a": 1,
+      "e": "D'abord x + 5 (parenthèses obligatoires), puis le tout × 2 : 2(x + 5)."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "Je double un nombre et j'obtiens 34. Qui suis-je ?",
+      "hint": "Operation inverse du double...",
+      "ans": [
+       "17",
+       "dix-sept"
+      ]
+     },
+     {
+      "q": "Je suis la solution de l'équation 5x = 45. Qui suis-je ?",
+      "hint": "Divise 45 par 5.",
+      "ans": [
+       "9",
+       "neuf"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "geo",
+  "emoji": "📐",
+  "name": "Espace & géométrie",
+  "color": "#4ecdc4",
+  "desc": "Angles, triangles, parallélogrammes, transformations, volumes",
+  "chapters": [
+   {
+    "id": "angles",
+    "emoji": "📏",
+    "title": "Angles & parallélisme",
+    "fiche": [
+     "Angle droit = <b>90°</b> ; angle plat = <b>180°</b> ; angle plein = <b>360°</b>.",
+     "Un angle <b>aigu</b> mesure moins de 90° ; un angle <b>obtus</b> entre 90° et 180°.",
+     "Deux angles <b>adjacents</b> (qui forment un angle plat) ont pour somme 180°. Les angles <b>opposés par le sommet</b> sont égaux.",
+     "Dans un triangle, la somme des angles vaut <b>180°</b>.",
+     "Deux droites coupées par une sécante : si les <b>angles alternes internes</b> sont égaux, alors les droites sont <b>parallèles</b>.",
+     "Si les droites sont parallèles, les angles <b>correspondants</b> sont égaux.",
+     "La <b>bissectrice</b> d'un angle le coupe en deux angles égaux."
+    ],
+    "quiz": [
+     {
+      "q": "Dans un triangle, la somme des angles vaut :",
+      "c": [
+       "90°",
+       "180°",
+       "360°",
+       "200°"
+      ],
+      "a": 1,
+      "e": "Toujours 180°, peu importe la forme du triangle !"
+     },
+     {
+      "q": "Un triangle a deux angles de 50° et 60°. Le troisième mesure :",
+      "c": [
+       "80°",
+       "70°",
+       "90°",
+       "60°"
+      ],
+      "a": 1,
+      "e": "180 − 50 − 60 = 70°."
+     },
+     {
+      "q": "Chaque angle d'un triangle équilatéral mesure :",
+      "c": [
+       "90°",
+       "45°",
+       "60°",
+       "30°"
+      ],
+      "a": 2,
+      "e": "180 ÷ 3 = 60°."
+     },
+     {
+      "q": "Un triangle isocèle a un angle au sommet de 40°. Chaque angle de la base mesure :",
+      "c": [
+       "70°",
+       "140°",
+       "50°",
+       "60°"
+      ],
+      "a": 0,
+      "e": "180 − 40 = 140, puis 140 ÷ 2 = 70°."
+     },
+     {
+      "q": "Deux angles forment un angle plat. L'un mesure 65°, l'autre mesure :",
+      "c": [
+       "25°",
+       "115°",
+       "135°",
+       "90°"
+      ],
+      "a": 1,
+      "e": "180 − 65 = 115°."
+     },
+     {
+      "q": "Deux droites coupées par une sécante forment des angles alternes internes égaux. Ces droites sont :",
+      "c": [
+       "perpendiculaires",
+       "parallèles",
+       "sécantes",
+       "identiques"
+      ],
+      "a": 1,
+      "e": "C'est la caractérisation du parallélisme par les angles alternes internes."
+     },
+     {
+      "q": "Un angle de 130° est :",
+      "c": [
+       "aigu",
+       "droit",
+       "obtus",
+       "plat"
+      ],
+      "a": 2,
+      "e": "Il est entre 90° et 180° : c'est un angle obtus."
+     },
+     {
+      "q": "La bissectrice d'un angle de 60° partage l'angle en deux angles de :",
+      "c": [
+       "20°",
+       "45°",
+       "30°",
+       "120°"
+      ],
+      "a": 2,
+      "e": "60 ÷ 2 = 30°."
+     },
+     {
+      "q": "Un triangle a un angle de 90° et deux angles égaux. Chacun de ces angles mesure :",
+      "c": [
+       "45°",
+       "30°",
+       "60°",
+       "90°"
+      ],
+      "a": 0,
+      "e": "180 − 90 = 90, puis 90 ÷ 2 = 45°."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "Deux angles ont pour somme 180°, et je suis 20° plus grand que mon compagnon. Quelle est ma mesure ?",
+      "hint": "x + (x + 20) = 180. Trouve x, puis ajoute 20 !",
+      "ans": [
+       "100",
+       "cent"
+      ]
+     },
+     {
+      "q": "Je suis l'angle opposé par le sommet à un angle de 115°. Qui suis-je ?",
+      "hint": "Les angles opposés par le sommet ont la même mesure.",
+      "ans": [
+       "115",
+       "cent quinze",
+       "115°"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "triangles",
+    "emoji": "🔺",
+    "title": "Triangles",
+    "fiche": [
+     "Types : <b>équilatéral</b> (3 côtés égaux), <b>isocèle</b> (2 côtés égaux), <b>rectangle</b> (un angle droit).",
+     "Une <b>médiane</b> joint un sommet au <b>milieu</b> du côté opposé. Elle partage le triangle en deux triangles d'<b>aires égales</b>.",
+     "Une <b>hauteur</b> passe par un sommet et est <b>perpendiculaire</b> au côté opposé. Les 3 hauteurs sont concourantes (elles se coupent en un même point).",
+     "La <b>médiatrice</b> d'un segment est la droite perpendiculaire qui passe par son milieu.",
+     "Aire du triangle = (<b>base × hauteur</b>) ÷ 2.",
+     "Le <b>cercle circonscrit</b> passe par les 3 sommets du triangle."
+    ],
+    "quiz": [
+     {
+      "q": "Une médiane joint un sommet au...",
+      "c": [
+       "pied de la hauteur",
+       "milieu du côté opposé",
+       "sommet opposé",
+       "milieu d'une hauteur"
+      ],
+      "a": 1,
+      "e": "Médiane = milieu. Hauteur = perpendiculaire. Ne pas confondre !"
+     },
+     {
+      "q": "Une hauteur d'un triangle est...",
+      "c": [
+       "perpendiculaire au côté opposé",
+       "toujours égale à un côté",
+       "la médiatrice",
+       "une médiane"
+      ],
+      "a": 0,
+      "e": "La hauteur est perpendiculaire à la base (ou à sa prolongation)."
+     },
+     {
+      "q": "Un triangle a pour base 10 cm et pour hauteur 4 cm. Son aire vaut :",
+      "c": [
+       "40 cm²",
+       "20 cm²",
+       "14 cm²",
+       "24 cm²"
+      ],
+      "a": 1,
+      "e": "(10 × 4) ÷ 2 = 20 cm²."
+     },
+     {
+      "q": "L'aire d'un triangle vaut 24 cm² et sa base 6 cm. Sa hauteur vaut :",
+      "c": [
+       "4 cm",
+       "144 cm",
+       "8 cm",
+       "6 cm"
+      ],
+      "a": 2,
+      "e": "hauteur = (2 × aire) ÷ base = 48 ÷ 6 = 8 cm."
+     },
+     {
+      "q": "Une médiane partage un triangle en deux triangles :",
+      "c": [
+       "d'aires égales",
+       "d'aires différentes",
+       "rectangles",
+       "isosceles obligatoirement"
+      ],
+      "a": 0,
+      "e": "Mêmes bases (la moitié de chaque côté), même hauteur → mêmes aires !"
+     },
+     {
+      "q": "La médiatrice d'un segment est :",
+      "c": [
+       "la droite qui passe par le milieu",
+       "perpendiculaire au segment et passant par son milieu",
+       "une hauteur",
+       "une bissectrice"
+      ],
+      "a": 1,
+      "e": "Les deux propriétés : perpendiculaire + milieu."
+     },
+     {
+      "q": "Un triangle a pour angles 90°, 45°, 45°. C'est un triangle :",
+      "c": [
+       "équilatéral",
+       "scalène",
+       "rectangle isocèle",
+       "obtus"
+      ],
+      "a": 2,
+      "e": "Il a un angle droit ET deux angles égaux : rectangle isocèle !"
+     },
+     {
+      "q": "Le cercle circonscrit à un triangle passe par :",
+      "c": [
+       "les milieux des côtés",
+       "les 3 sommets",
+       "le centre de gravité",
+       "les pieds des hauteurs"
+      ],
+      "a": 1,
+      "e": "Il passe par les 3 sommets ; son centre est à l'intersection des médiatrices."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "J'ai 3 côtés égaux et chaque angle mesure 60°. Qui suis-je ?",
+      "hint": "Le triangle le plus symétrique...",
+      "ans": [
+       "le triangle équilatéral",
+       "équilatéral",
+       "un triangle equilateral",
+       "triangle equilateral"
+      ]
+     },
+     {
+      "q": "Je suis l'aire d'un triangle de base 9 cm et de hauteur 4 cm. Qui suis-je ?",
+      "hint": "base × hauteur, puis l'opération qui divide par 2...",
+      "ans": [
+       "18",
+       "dix-huit",
+       "18 cm2"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "parallelo",
+    "emoji": "▱",
+    "title": "Parallélogrammes & quadrilatères",
+    "fiche": [
+     "Un <b>parallélogramme</b> est un quadrilatère avec <b>deux paires de côtés parallèles</b>.",
+     "Propriétés : les côtés opposés sont <b>égaux</b> (deux à deux), et les diagonales se <b>coupent en leur milieu</b>.",
+     "Parallélogrammes particuliers : le <b>rectangle</b> (4 angles droits), le <b>losange</b> (4 côtés égaux), le <b>carré</b> (rectangle ET losange).",
+     "Un <b>trapèze</b> n'a qu'UNE paire de côtés parallèles.",
+     "Aire du parallélogramme = <b>base × hauteur</b>. Aire du rectangle = longueur × largeur.",
+     "Attention : la hauteur est <b>perpendiculaire</b> à la base, pas un côté penché !"
+    ],
+    "quiz": [
+     {
+      "q": "Un parallélogramme a combien de paires de côtés parallèles ?",
+      "c": [
+       "1",
+       "2",
+       "3",
+       "aucune"
+      ],
+      "a": 1,
+      "e": "Deux : celle des côtés opposés."
+     },
+     {
+      "q": "Un parallélogramme à 4 côtés égaux s'appelle :",
+      "c": [
+       "un rectangle",
+       "un trapèze",
+       "un losange",
+       "un carré obligatoirement"
+      ],
+      "a": 2,
+      "e": "4 côtés égaux = losange. (Carré seulement si les angles sont aussi droits !)"
+     },
+     {
+      "q": "Un rectangle a :",
+      "c": [
+       "4 angles droits",
+       "2 angles droits",
+       "4 angles égaux mais pas droits",
+       "aucun angle droit"
+      ],
+      "a": 0,
+      "e": "Le rectangle est le parallélogramme avec 4 angles droits."
+     },
+     {
+      "q": "Un parallélogramme a pour base 8 cm et pour hauteur 5 cm. Son aire vaut :",
+      "c": [
+       "40 cm²",
+       "26 cm²",
+       "20 cm²",
+       "13 cm²"
+      ],
+      "a": 0,
+      "e": "Aire = base × hauteur = 8 × 5 = 40 cm²."
+     },
+     {
+      "q": "Les diagonales d'un parallélogramme :",
+      "c": [
+       "sont égales",
+       "se coupent en leur milieu",
+       "sont perpendiculaires obligatoirement",
+       "ne se coupent pas"
+      ],
+      "a": 1,
+      "e": "Elles se coupent en leur milieu (vrai pour tout parallélogramme)."
+     },
+     {
+      "q": "Un quadrilatère avec une seule paire de côtés parallèles est :",
+      "c": [
+       "un parallélogramme",
+       "un losange",
+       "un trapèze",
+       "un carré"
+      ],
+      "a": 2,
+      "e": "Trapèze = un seul couple de côtés parallèles (comme le toboggan 🛝)."
+     },
+     {
+      "q": "Un carré de côté 5 cm a pour aire :",
+      "c": [
+       "20 cm²",
+       "25 cm²",
+       "10 cm²",
+       "100 cm²"
+      ],
+      "a": 1,
+      "e": "5 × 5 = 25 cm² (le périmètre ferait 20 cm)."
+     },
+     {
+      "q": "Vrai ou faux : tout carré est aussi un rectangle.",
+      "c": [
+       "Faux",
+       "Vrai",
+       "Seulement si...",
+       "Ça dépend de la couleur"
+      ],
+      "a": 1,
+      "e": "Le carré a 4 angles droits ET 4 côtés égaux : c'est un rectangle particulier !"
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "J'ai 4 côtés égaux et 4 angles droits. Qui suis-je ?",
+      "hint": "Je suis un rectangle ET un losange à la fois...",
+      "ans": [
+       "le carré",
+       "carré",
+       "un carre"
+      ]
+     },
+     {
+      "q": "Je suis un rectangle de longueur 3 fois la largeur, et mon périmètre vaut 32 cm. Combien valent ma largeur et ma longueur ?",
+      "hint": "Périmètre = 2 × (L + l). Si L = 3ℓ, alors 32 = 2 × 4ℓ...",
+      "ans": [
+       "4 et 12",
+       "largeur 4",
+       "4 cm et 12 cm"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "transfo",
+    "emoji": "🪞",
+    "title": "Transformations & repérage",
+    "fiche": [
+     "La <b>symétrie axiale</b> (effet miroir) : l'axe est la <b>médiatrice</b> du segment joignant un point à son image. Les distances sont conservées.",
+     "Le <b>demi-tour</b> (symétrie centrale) : on tourne de <b>180°</b> autour d'un centre. Le centre est le <b>milieu</b> du segment joignant un point à son image.",
+     "Le demi-tour de A(a ; b) autour de l'origine O est A'(−a ; −b).",
+     "Dans un repère : le point (3 ; 2) = 3 à droite (abscisse), 2 en haut (ordonnée).",
+     "Une <b>translation</b> : on glisse la figure sans la tourner ; formes et lengths sont conservées."
+    ],
+    "quiz": [
+     {
+      "q": "En symétrie axiale, l'axe de symétrie est :",
+      "c": [
+       "une médiane",
+       "la médiatrice du segment joignant le point à son image",
+       "parallèle au segment",
+       "perpendiculaire au point"
+      ],
+      "a": 1,
+      "e": "L'axe est équidistant : c'est la médiatrice."
+     },
+     {
+      "q": "Un demi-tour est une rotation de :",
+      "c": [
+       "90°",
+       "45°",
+       "180°",
+       "360°"
+      ],
+      "a": 2,
+      "e": "Demi-tour = demi... tour = 180°."
+     },
+     {
+      "q": "L'image du point A(2 ; 3) par un demi-tour de centre O(0 ; 0) est :",
+      "c": [
+       "(−2 ; −3)",
+       "(2 ; −3)",
+       "(−2 ; 3)",
+       "(3 ; 2)"
+      ],
+      "a": 0,
+      "e": "On change le signe des deux coordonnées."
+     },
+     {
+      "q": "Dans le point (4 ; 1), le nombre 4 est :",
+      "c": [
+       "l'ordonnée",
+       "l'abscisse",
+       "la distance",
+       "le centre"
+      ],
+      "a": 1,
+      "e": "4 est l'abscisse (déplacement horizontal), 1 est l'ordonnée."
+     },
+     {
+      "q": "En symétrie axiale, les deux figures ont :",
+      "c": [
+       "des tailles différentes",
+       "les mêmes longueurs",
+       "des aires différentes",
+       "toujours des angles différents"
+      ],
+      "a": 1,
+      "e": "La symétrie est une « isométrie » : elle conserve les longueurs."
+     },
+     {
+      "q": "Pour placer le point (5 ; 2), on se déplace de :",
+      "c": [
+       "5 à gauche, 2 en haut",
+       "5 à droite, 2 en haut",
+       "2 à droite, 5 en haut",
+       "5 en haut, 2 en bas"
+      ],
+      "a": 1,
+      "e": "D'abord l'abscisse (5 à droite), puis l'ordonnée (2 en haut)."
+     },
+     {
+      "q": "Une translation :",
+      "c": [
+       "tourne la figure",
+       "agrandit la figure",
+       "déplace la figure sans la tourner",
+       "copie la figure en miroir"
+      ],
+      "a": 2,
+      "e": "On glisse, on ne tourne pas et on ne déforme pas !"
+     },
+     {
+      "q": "Dans un demi-tour de centre O, le segment [AA'] est :",
+      "c": [
+       "coupé en deux par O",
+       "égal à 2 × OA",
+       "parallel à l'axe",
+       "de longueur nulle obligatoirement"
+      ],
+      "a": 0,
+      "e": "O est le milieu de [AA'] : c'est la propriété clé du demi-tour."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "Je tourne de 180° autour d'un centre sans changer la forme de la figure. Qui suis-je ?",
+      "hint": "Je suis le « demi » d'un tour...",
+      "ans": [
+       "le demi-tour",
+       "demi-tour",
+       "demi tour",
+       "symetrie centrale",
+       "la symetrie centrale"
+      ]
+     },
+     {
+      "q": "Je suis l'image du point A(3 ; 5) par un demi-tour de centre l'origine O. Où suis-je ?",
+      "hint": "On change les signes des deux coordonnées.",
+      "ans": [
+       "(-3 ; -5)",
+       "(-3, -5)",
+       "(-3,-5)",
+       "-3 -5",
+       "moins 3 moins 5"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "espace",
+    "emoji": "🧊",
+    "title": "Espace : solides, patrons & volumes",
+    "fiche": [
+     "Solides du programme : <b>cube</b>, <b>pavé droit</b>, <b>prisme droit</b>, <b>cylindre</b>. Un <b>patron</b> est le dessin à plat qui se plie pour former le solide.",
+     "Le cube a <b>6 faces</b> carrées, 8 sommets, 12 arêtes.",
+     "Volume du pavé droit = <b>longueur × largeur × hauteur</b>.",
+     "Volume d'un prisme droit = <b>aire de la base × hauteur</b>.",
+     "Unités : 1 L = 1 dm³ et 1 cm³ = 1 mL ; 1 m³ = 1000 dm³.",
+     "Aire du disque = <b>π × rayon²</b>. Volume du cylindre = <b>π × rayon² × hauteur</b>."
+    ],
+    "quiz": [
+     {
+      "q": "Un pavé droit mesure 5 × 3 × 2. Son volume vaut :",
+      "c": [
+       "10",
+       "30",
+       "15",
+       "300"
+      ],
+      "a": 1,
+      "e": "5 × 3 × 2 = 30 (unités de volume)."
+     },
+     {
+      "q": "Un cube d'arête 3 cm a pour volume :",
+      "c": [
+       "9 cm³",
+       "12 cm³",
+       "27 cm³",
+       "81 cm³"
+      ],
+      "a": 2,
+      "e": "3³ = 3 × 3 × 3 = 27 cm³."
+     },
+     {
+      "q": "1 litre correspond à :",
+      "c": [
+       "1 dm³",
+       "1 cm³",
+       "1 m³",
+       "10 dm³"
+      ],
+      "a": 0,
+      "e": "1 L = 1 dm³. Et 1 cm³ = 1 mL."
+     },
+     {
+      "q": "2 m³ valent en dm³ :",
+      "c": [
+       "200",
+       "2000",
+       "20",
+       "20000"
+      ],
+      "a": 1,
+      "e": "1 m³ = 1000 dm³, donc 2 m³ = 2000 dm³."
+     },
+     {
+      "q": "L'aire d'un disque de rayon 2 cm est :",
+      "c": [
+       "2π cm²",
+       "4π cm²",
+       "8π cm²",
+       "12,56π cm²"
+      ],
+      "a": 1,
+      "e": "Aire = π × r² = π × 2² = 4π cm² (≈ 12,6 cm²)."
+     },
+     {
+      "q": "Un prisme droit a pour base d'aire 10 cm² et pour hauteur 4 cm. Son volume vaut :",
+      "c": [
+       "14 cm³",
+       "40 cm³",
+       "20 cm³",
+       "80 cm³"
+      ],
+      "a": 1,
+      "e": "Volume = aire de la base × hauteur = 10 × 4 = 40 cm³."
+     },
+     {
+      "q": "Combien de faces platte(s) le cube a-t-il ?",
+      "c": [
+       "4",
+       "6",
+       "8",
+       "12"
+      ],
+      "a": 1,
+      "e": "6 faces carrées (8 sommets, 12 arêtes)."
+     },
+     {
+      "q": "Un cylindre de rayon 3 et de hauteur 10 a pour volume :",
+      "c": [
+       "30π",
+       "90π",
+       "60π",
+       "9π"
+      ],
+      "a": 1,
+      "e": "π × r² × h = π × 9 × 10 = 90π."
+     },
+     {
+      "q": "500 mL valent en litres :",
+      "c": [
+       "5 L",
+       "0,5 L",
+       "50 L",
+       "0,05 L"
+      ],
+      "a": 1,
+      "e": "500 mL = 500/1000 L = 0,5 L."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "J'ai 6 faces carrées identiques et 8 sommets. Qui suis-je ?",
+      "hint": "Le seul solide avec tous ces carrés...",
+      "ans": [
+       "le cube",
+       "cube",
+       "un cube"
+      ]
+     },
+     {
+      "q": "Je suis le volume d'un pavé droit de dimensions 4 × 3 × 2. Qui suis-je ?",
+      "hint": "longueur × largeur × hauteur.",
+      "ans": [
+       "24",
+       "vingt-quatre",
+       "24 cm3"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "donnees",
+  "emoji": "📊",
+  "name": "Données & proportionnalité",
+  "color": "#a78bfa",
+  "desc": "Statistiques, probabilités, proportionnalité, fonctions",
+  "chapters": [
+   {
+    "id": "stats",
+    "emoji": "📈",
+    "title": "Statistiques",
+    "fiche": [
+     "<b>Effectif</b> = nombre de fois où une valeur apparaît. <b>Fréquence</b> = effectif ÷ effectif total.",
+     "La fréquence s'écrit en fraction, en décimal ou en <b>pourcentage</b> (× 100).",
+     "La <b>moyenne</b> = (somme des valeurs) ÷ (nombre de valeurs).",
+     "Les effectifs et fréquences se lisent dans un tableau, un diagramme en barres ou un diagramme circulaire (les angles sont proportionnels : 25 % = 90°).",
+     "Il faut choisir la représentation adaptée : barres pour comparer, secteurs pour des parts d'un tout, courbe pour une évolution."
+    ],
+    "quiz": [
+     {
+      "q": "Dans une classe de 25 élèves, 10 sont des filles. La fréquence des filles est :",
+      "c": [
+       "10 %",
+       "15 %",
+       "40 %",
+       "25 %"
+      ],
+      "a": 2,
+      "e": "10 ÷ 25 = 0,4 = 40 %."
+     },
+     {
+      "q": "La moyenne de 12, 8 et 10 est :",
+      "c": [
+       "8",
+       "10",
+       "9",
+       "30"
+      ],
+      "a": 1,
+      "e": "(12 + 8 + 10) ÷ 3 = 30 ÷ 3 = 10."
+     },
+     {
+      "q": "La fréquence se calcule en divisant l'effectif par :",
+      "c": [
+       "2",
+       "le nombre de catégories",
+       "l'effectif total",
+       "100"
+      ],
+      "a": 2,
+      "e": "Fréquence = effectif ÷ effectif TOTAL."
+     },
+     {
+      "q": "Dans un diagramme circulaire, 25 % correspondent à un angle de :",
+      "c": [
+       "25°",
+       "45°",
+       "90°",
+       "180°"
+      ],
+      "a": 2,
+      "e": "25 % de 360° = 360 ÷ 4 = 90°."
+     },
+     {
+      "q": "La moyenne de 10, 20, 30 et 40 est :",
+      "c": [
+       "25",
+       "20",
+       "30",
+       "100"
+      ],
+      "a": 0,
+      "e": "(10 + 20 + 30 + 40) ÷ 4 = 100 ÷ 4 = 25."
+     },
+     {
+      "q": "Une fréquence de 0,25 s'écrit en pourcentage :",
+      "c": [
+       "0,25 %",
+       "2,5 %",
+       "25 %",
+       "250 %"
+      ],
+      "a": 2,
+      "e": "On multiplie par 100 : 0,25 × 100 = 25 %."
+     },
+     {
+      "q": "Pour montrer l'évolution d'une température au cours de la journée, on choisit :",
+      "c": [
+       "un diagramme en barres",
+       "un diagramme circulaire",
+       "une courbe (graphique)",
+       "un tableau de couleurs"
+      ],
+      "a": 2,
+      "e": "La courbe montre l'évolution dans le temps."
+     },
+     {
+      "q": "Sur 40 élèves, 50 % aient le bus. Combien prennent le bus ?",
+      "c": [
+       "50",
+       "10",
+       "20",
+       "5"
+      ],
+      "a": 2,
+      "e": "50 % de 40 = 40 ÷ 2 = 20."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "Je suis la moyenne de 5, 7 et d'un troisième nombre. Si la moyenne des trois doit valoir 6, quel est ce troisième nombre ?",
+      "hint": "5 + 7 + x doit faire 3 × 6 = 18.",
+      "ans": [
+       "6",
+       "six"
+      ]
+     },
+     {
+      "q": "Dans une classe de 30 élèves, 40 % aiment le chocolat. Combien d'élèves aiment le chocolat ?",
+      "hint": "40 % de 30 : prends d'abord 10 % (c'est ÷ 10), puis × 4.",
+      "ans": [
+       "12",
+       "douze"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "probas",
+    "emoji": "🎲",
+    "title": "Probabilités",
+    "fiche": [
+     "Une probabilité est un nombre entre <b>0 et 1</b> (fraction, décimal ou pourcentage).",
+     "Évènement <b>impossible</b> : probabilité 0. Évènement <b>certain</b> : probabilité 1.",
+     "Cas d'<b>équiprobabilité</b> (dé équilibré, pièce, urne bien mélangée) : probabilité = <b>nombre de cas favorables ÷ nombre total de cas</b>.",
+     "Pile ou face : 1/2. Un dé à 6 faces : chaque valeur a la probabilité 1/6.",
+     "« Une chance sur quatre » = 1/4 = 0,25 = 25 %.",
+     "Vocabulaire : une <b>expérience aléatoire</b> (lancer un dé), une <b>issue</b> (obtenir 3), un <b>évènement</b> (obtenir un pair)."
+    ],
+    "quiz": [
+     {
+      "q": "Avec une pièce équilibrée, la probabilité d'obtenir pile est :",
+      "c": [
+       "1/6",
+       "1/2",
+       "1",
+       "0"
+      ],
+      "a": 1,
+      "e": "2 issues possibles (pile, face), 1 favorable : 1/2."
+     },
+     {
+      "q": "Avec un dé équilibré à 6 faces, la probabilité d'obtenir 3 est :",
+      "c": [
+       "1/6",
+       "1/3",
+       "3/6",
+       "1/2"
+      ],
+      "a": 0,
+      "e": "6 issues équiprobables, dont une seule est favorable : 1/6."
+     },
+     {
+      "q": "La probabilité d'un évènement impossible est :",
+      "c": [
+       "1",
+       "0",
+       "0,5",
+       "99"
+      ],
+      "a": 1,
+      "e": "Impossible = 0. Certain = 1."
+     },
+     {
+      "q": "Une urne contient 2 boules rouges et 6 bleues. La probabilité de tirer une rouge est :",
+      "c": [
+       "1/6",
+       "2/6",
+       "1/4",
+       "1/2"
+      ],
+      "a": 2,
+      "e": "2 favorables sur 8 au total : 2/8 = 1/4."
+     },
+     {
+      "q": "La probabilité d'un évènement certain est :",
+      "c": [
+       "0",
+       "1",
+       "1/2",
+       "100"
+      ],
+      "a": 1,
+      "e": "Certain = 1 (soit 100 %)."
+     },
+     {
+      "q": "Avec un dé à 6 faces, la probabilité d'obtenir un nombre pair est :",
+      "c": [
+       "1/6",
+       "1/3",
+       "1/2",
+       "2/3"
+      ],
+      "a": 2,
+      "e": "3 cas favorables (2, 4, 6) sur 6 : 6/6... non, 3/6 = 1/2 !"
+     },
+     {
+      "q": "« Une chance sur quatre » s'écrit en fraction :",
+      "c": [
+       "1/4",
+       "4/1",
+       "1/25",
+       "25 %"
+      ],
+      "a": 0,
+      "e": "1 favorable sur 4 : 1/4 (qui vaut aussi 25 %)."
+     },
+     {
+      "q": "Avec un dé à 6 faces, la probabilité d'obtenir 7 est :",
+      "c": [
+       "1/6",
+       "1/7",
+       "1/2",
+       "0"
+      ],
+      "a": 3,
+      "e": "Il n'y a pas de 7 sur un dé : évènement impossible, probabilité 0."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "Je suis une probabilité et je vaux 0. Quel type d'évènement décricao-je ?",
+      "hint": "Rien n'est favorable...",
+      "ans": [
+       "impossible",
+       "un evenement impossible",
+       "evenement impossible"
+      ]
+     },
+     {
+      "q": "Une urne a 5 boules vertes et 5 jaunes. Quelle est la probabilité de tirer une jaune ?",
+      "hint": "Combien de boules au total ?",
+      "ans": [
+       "1/2",
+       "moitie",
+       "50%",
+       "50 %",
+       "une sur deux",
+       "0,5"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "prop",
+    "emoji": "⚖️",
+    "title": "Proportionnalité",
+    "fiche": [
+     "Une situation est de <b>proportionnalité</b> si on multiplie (ou divise) TOUTES les valeurs par le <b>même coefficient</b> : on peut remplir un tableau de proportionnalité.",
+     "Méthode du <b>retour à l'unité</b> : on calcule d'abord la valeur pour 1 (prix unitaire, vitesse...), puis on multiplie.",
+     "<b>a % d'une quantité</b> = a/100 × quantité. Astuces : 10 % = ÷10 ; 50 % = ÷2 ; 25 % = ÷4 ; 1 % = ÷100.",
+     "Coefficient de proportionnalité : prix unitaire, vitesse moyenne, échelle d'une carte...",
+     "Échelle 1 : 50 000 → 1 cm sur la carte = 50 000 cm en réalité = 500 m.",
+     "Le graphique d'une situation de proportionnalité est une <b>droite passant par l'origine</b>."
+    ],
+    "quiz": [
+     {
+      "q": "4 baguettes coûtent 6 €. Combien coûte 1 baguette ?",
+      "c": [
+       "1,50 €",
+       "2 €",
+       "1 €",
+       "2,40 €"
+      ],
+      "a": 0,
+      "e": "Retour à l'unité : 6 ÷ 4 = 1,50 €."
+     },
+     {
+      "q": "3 kg de tomates coûtent 4,50 €. Combien coûtent 5 kg ?",
+      "c": [
+       "6 €",
+       "7,50 €",
+       "8 €",
+       "5 €"
+      ],
+      "a": 1,
+      "e": "1 kg = 4,50 ÷ 3 = 1,50 €, puis 5 × 1,50 = 7,50 €."
+     },
+     {
+      "q": "20 % de 150 vaut :",
+      "c": [
+       "20",
+       "30",
+       "15",
+       "25"
+      ],
+      "a": 1,
+      "e": "10 % de 150 = 15, puis 20 % = 2 × 15 = 30."
+     },
+     {
+      "q": "50 % de 86 vaut :",
+      "c": [
+       "43",
+       "36",
+       "172",
+       "50"
+      ],
+      "a": 0,
+      "e": "50 % = la moitié : 86 ÷ 2 = 43."
+     },
+     {
+      "q": "Sur une carte à l'échelle 1 : 50 000, 4 cm valent en réalité :",
+      "c": [
+       "2 km",
+       "200 m",
+       "20 km",
+       "4 km"
+      ],
+      "a": 0,
+      "e": "1 cm = 500 m, donc 4 cm = 2000 m = 2 km."
+     },
+     {
+      "q": "Un vélo roule 15 km en 1 heure. Quelle distance en 3 heures ?",
+      "c": [
+       "30 km",
+       "45 km",
+       "15 km",
+       "60 km"
+      ],
+      "a": 1,
+      "e": "15 × 3 = 45 km (la vitesse est le coefficient)."
+     },
+     {
+      "q": "Tableau de proportionnalité : 2 → 6 et 5 → ?",
+      "c": [
+       "10",
+       "12",
+       "15",
+       "25"
+      ],
+      "a": 2,
+      "e": "Coefficient : 6 ÷ 2 = 3, donc 5 × 3 = 15."
+     },
+     {
+      "q": "Une recette pour 4 personnes demande 300 g de pâtes. Pour 8 personnes :",
+      "c": [
+       "150 g",
+       "450 g",
+       "600 g",
+       "900 g"
+      ],
+      "a": 2,
+      "e": "On double (8 = 2 × 4) : 300 × 2 = 600 g."
+     },
+     {
+      "q": "25 % de 80 vaut :",
+      "c": [
+       "40",
+       "25",
+       "20",
+       "16"
+      ],
+      "a": 2,
+      "e": "25 % = ÷4 : 80 ÷ 4 = 20."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "Pour 3 stylos identiques, j'ai payé 4,20 €. Combien paierais-je 7 stylos ?",
+      "hint": "Trouve d'abord le prix d'UN stylo.",
+      "ans": [
+       "9,8",
+       "9,80",
+       "9,80 €",
+       "9.8",
+       "neuf virgule",
+       "neuf virgule quatre-vingts"
+      ]
+     },
+     {
+      "q": "Je suis la moitié de 20 % de 200. Qui suis-je ?",
+      "hint": "20 % de 200 = 40, puis la moitié de...",
+      "ans": [
+       "20",
+       "vingt"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fonctions",
+    "emoji": "🎢",
+    "title": "Fonctions",
+    "fiche": [
+     "« y <b>est une fonction de</b> x » : quand x change, y change selon une <b>règle</b>.",
+     "Un <b>tableau de valeurs</b> : pour chaque nombre de départ, on applique la règle pour obtenir le nombre d'arrivée.",
+     "Dans un repère : l'<b>abscisse</b> (x) = nombre de départ, l'<b>ordonnée</b> (y) = nombre d'arrivée.",
+     "Exemples de règles : « double » (x → 2x), « triple moins 1 » (x → 3x − 1), « carré » (x → x²).",
+     "Si le graphique est une droite passant par l'origine, la relation est de proportionnalité.",
+     "On peut aussi chercher l'antécédent : « la règle donne 12, quel était le nombre de départ ? » (opération inverse)."
+    ],
+    "quiz": [
+     {
+      "q": "Règle « double » : l'image de 7 est :",
+      "c": [
+       "14",
+       "9",
+       "3,5",
+       "49"
+      ],
+      "a": 0,
+      "e": "7 × 2 = 14."
+     },
+     {
+      "q": "Règle « triple, puis moins 1 » : l'image de 4 est :",
+      "c": [
+       "12",
+       "11",
+       "13",
+       "5"
+      ],
+      "a": 1,
+      "e": "3 × 4 = 12, puis 12 − 1 = 11."
+     },
+     {
+      "q": "Règle « + 5 » : le résultat est 12. Le nombre de départ était :",
+      "c": [
+       "17",
+       "7",
+       "6",
+       "10"
+      ],
+      "a": 1,
+      "e": "Opération inverse : 12 − 5 = 7."
+     },
+     {
+      "q": "Dans un repère, l'axe horizontal (x) s'appelle :",
+      "c": [
+       "l'ordonnée",
+       "l'abscisse",
+       "la règle",
+       "la fonction"
+      ],
+      "a": 1,
+      "e": "x = abscisse (horizontal), y = ordonnée (vertical)."
+     },
+     {
+      "q": "Règle « le carré » : l'image de 5 est :",
+      "c": [
+       "10",
+       "25",
+       "15",
+       "55"
+      ],
+      "a": 1,
+      "e": "5² = 5 × 5 = 25."
+     },
+     {
+      "q": "Taxi : 3 € la prise en charge + 2 € par km. Pour 5 km, on paie :",
+      "c": [
+       "10 €",
+       "13 €",
+       "16 €",
+       "7 €"
+      ],
+      "a": 1,
+      "e": "2 × 5 = 10, puis + 3 = 13 €."
+     },
+     {
+      "q": "Règle « moins 3 » : le résultat est 10. Le départ était :",
+      "c": [
+       "7",
+       "13",
+       "3",
+       "10"
+      ],
+      "a": 1,
+      "e": "Opération inverse de « moins 3 » : 10 + 3 = 13."
+     },
+     {
+      "q": "Le point A(2 ; 6) appartient-il à la règle « multiplier par 3 » ?",
+      "c": [
+       "Oui",
+       "Non",
+       "Seulement le week-end",
+       "On ne peut pas savoir"
+      ],
+      "a": 0,
+      "e": "2 × 3 = 6 : le départ 2 donne bien le résultat 6. ✅"
+     },
+     {
+      "q": "Le graphique d'une situation de proportionnalité est :",
+      "c": [
+       "une courbe",
+       "une droite passant par l'origine",
+       "une droite où qu'on veut",
+       "des points éparpillés"
+      ],
+      "a": 1,
+      "e": "Toujours une droite qui passe par le point (0 ; 0)."
+     }
+    ],
+    "enigmes": [
+     {
+      "q": "Je suis une règle : « double, puis ajoute 3 ». Je donne 15. Quel était le nombre de départ ?",
+      "hint": "15 − 3 = 12, puis...",
+      "ans": [
+       "6",
+       "six"
+      ]
+     },
+     {
+      "q": "Je suis l'image de 10 par la règle « moins 4, puis triple ». Qui suis-je ?",
+      "hint": "10 − 4 = 6, puis...",
+      "ans": [
+       "18",
+       "dix-huit"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+];
+
+/* ---------- État & sauvegarde ---------- */
+const KEY = "mathsquest5_state_v1";
+const RANKS = [[0,"Apprenti Calculateur"],[300,"As des Fractions"],[700,"Maître de la Géométrie"],[1200,"Génie d'Euclide"],[2000,"Sempai des Maths"]];
+let S = loadState();
+
+function loadState(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && typeof s.xp==="number") return s; }catch(e){}
+  return {xp:0,streak:1,lastDay:"",badges:[],quizBest:{},quizPerfect:{},enigmesFound:{},speedBest:0,battleWins:0};
+}
+function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function updateStreak(){
+  const t=todayStr();
+  if(S.lastDay===t) return;
+  const y=new Date(); y.setDate(y.getDate()-1);
+  const ys=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
+  S.streak = (S.lastDay===ys) ? (S.streak||0)+1 : 1;
+  S.lastDay=t; saveState();
+}
+function rankInfo(xp){ let r=RANKS[0]; for(const x of RANKS){ if(xp>=x[0]) r=x; } return r[1]; }
+function prevRank(xp){ let p=null; for(const x of RANKS){ if(xp>=x[0]) p=x; } return p; }
+let lastRank = null;
+function addXP(n){
+  const before = rankInfo(S.xp);
+  S.xp += n;
+  const after = rankInfo(S.xp);
+  if(after!==before){
+    document.getElementById("rankup-name").textContent = after;
+    document.getElementById("rankup").style.display = "flex";
+  }
+  saveState(); renderHeader();
+  if(n>0) toast("+"+n+" XP ⭐");
+}
+function renderHeader(){
+  document.getElementById("h-xp").textContent = S.xp;
+  document.getElementById("h-streak").textContent = S.streak;
+  document.getElementById("h-rank").textContent = rankInfo(S.xp);
+}
+function toast(msg, ko){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.className="toast"+(ko?" ko":""); t.style.display="block";
+  clearTimeout(t._h); t._h=setTimeout(()=>{t.style.display="none";},1600);
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ---------- Navigation ---------- */
+function go(page){
+  document.querySelectorAll("section.page").forEach(s=>s.classList.remove("on"));
+  document.getElementById("page-"+page).classList.add("on");
+  window.scrollTo(0,0);
+}
+function findChapter(id){
+  for(const d of DATA){ for(const c of d.chapters){ if(c.id===id) return {domain:d, chapter:c}; } }
+  return null;
+}
+function findDomain(id){ return DATA.find(d=>d.id===id); }
+
+/* ---------- Accueil ---------- */
+function domainProgress(d){
+  const done = d.chapters.filter(c=>S.quizBest[c.id]!==undefined).length;
+  return {done, total:d.chapters.length, pct: d.chapters.length? Math.round(100*done/d.chapters.length):0};
+}
+function renderHome(){
+  const games = [
+    {t:"⚡ Calcul express", d:"60 secondes pour un maximum de points !", f:"startSpeed()"},
+    {t:"👾 Bataille Maths", d:"Affronte le monstre : chaque bonne réponse est une attaque !", f:"startBattle()"},
+    {t:"🧩 Énigmes du jour", d:"Une énigme mystère au hasard du programme.", f:"randomEnigme()"}
+  ];
+  let h = "<h1>Salut ! Prêt à réviser ? 🎒</h1><p class='sub'>Toutes les révisions de maths de 5ème — programme officiel — avec quiz, énigmes et jeux.</p>";
+  h += "<div class='grid'>";
+  for(const d of DATA){
+    const p = domainProgress(d);
+    h += "<div class='card' onclick=\"openDomain('"+d.id+"')\" style='border-top:4px solid "+d.color+"'>"+
+      (p.pct===100?"<span class='badge-done'>🏆</span>":"")+
+      "<div class='big'>"+d.emoji+"</div><h3>"+esc(d.name)+"</h3><p>"+esc(d.desc)+"</p>"+
+      "<p class='mut' style='margin-top:8px'>"+p.done+" / "+p.total+" chapitres validés</p>"+
+      "<div class='bar'><i style='width:"+p.pct+"%;background:"+d.color+"'></i></div></div>";
+  }
+  h += "</div><h2>🎮 Jeux & défis</h2><div class='grid'>";
+  for(const g of games){
+    h += "<div class='card' onclick='"+g.f+"'><div class='big'>🎯</div><h3>"+g.t+"</h3><p>"+g.d+"</p></div>";
+  }
+  h += "</div>";
+  if(S.badges.length){
+    h += "<h2>🎖️ Tes trophées ("+S.badges.length+")</h2><p class='sub'>"+S.badges.map(b=>"🏅 "+esc(b)).join(" &nbsp; ")+"</p>";
+  }
+  h += "<p class='mut' style='margin-top:26px'>Record Calcul express : <b>"+S.speedBest+"</b> pts • Victoires en bataille : <b>"+S.battleWins+"</b> • Ton grade : <b>"+rankInfo(S.xp)+"</b></p>";
+  document.getElementById("page-home").innerHTML = h;
+}
+
+/* ---------- Domaine ---------- */
+function openDomain(id){
+  const d = findDomain(id); const p = domainProgress(d);
+  let h = "<button class='btn ghost' onclick=\"renderHome();go('home')\">← Retour</button>";
+  h += "<h1>"+d.emoji+" "+esc(d.name)+"</h1><p class='sub'>"+esc(d.desc)+" — "+p.done+"/"+p.total+" chapitres validés</p><div class='grid'>";
+  for(const c of d.chapters){
+    const best = S.quizBest[c.id];
+    const perfect = S.quizPerfect[c.id];
+    h += "<div class='card' onclick=\"openChapter('"+c.id+"')\" style='border-top:4px solid "+d.color+"'>"+
+      (perfect?"<span class='badge-done'>🏆</span>":(best!==undefined?"<span class='badge-done'>✅</span>":""))+
+      "<div class='big'>"+c.emoji+"</div><h3>"+esc(c.title)+"</h3>"+
+      "<p class='mut'>"+c.fiche.length+" points clé • "+c.quiz.length+" questions • "+c.enigmes.length+" énigmes</p>"+
+      (best!==undefined?"<p style='margin-top:8px;font-size:.85em'>Meilleur score : <b>"+best+"/"+c.quiz.length+"</b></p>":"")+
+      "</div>";
+  }
+  h += "</div>";
+  document.getElementById("page-domain").innerHTML = h;
+  go("domain");
+}
+
+/* ---------- Chapitre ---------- */
+let curCh = null, curTab = "fiche";
+function openChapter(id, tab){
+  const f = findChapter(id); curCh = f; curTab = tab||"fiche";
+  renderChapter(); go("chapter");
+}
+function setTab(t){ curTab=t; renderChapter(); }
+function renderChapter(){
+  const {domain, chapter:c} = curCh;
+  let h = "<button class='btn ghost' onclick=\"openDomain('"+domain.id+"')\">← "+domain.emoji+" "+esc(domain.name)+"</button>";
+  h += "<h1>"+c.emoji+" "+esc(c.title)+"</h1>";
+  h += "<div class='tabs'>"+
+    "<button class='tab"+(curTab==="fiche"?" on":"")+"' onclick=\"setTab('fiche')\">📖 Le cours</button>"+
+    "<button class='tab"+(curTab==="quiz"?" on":"")+"' onclick=\"setTab('quiz')\">❓ Quiz</button>"+
+    "<button class='tab'+(curTab==='enig'?' on':'')+' onclick=\"setTab('enig')\">🧩 Énigmes</button></div>";
+  if(curTab==="fiche"){
+    h += "<div class='fiche'><ul>";
+    for(const li of c.fiche) h += "<li>"+li+"</li>";
+    h += "</ul></div><p style='margin-top:14px'><button class='btn' onclick=\"setTab('quiz')\">J'ai tout compris, je passe au quiz ! ❓</button></p>";
+  }
+  else if(curTab==="quiz"){
+    const best = S.quizBest[c.id];
+    h += "<div class='qbox center'><div style='font-size:2.4em'>❓</div><p class='sub'>"+c.quiz.length+" questions — "+(c.quiz.length*10+15)+" XP à gagner (sans faute !)</p>"+
+      (best!==undefined?"<p class='mut'>Ton meilleur score : <b>"+best+"/"+c.quiz.length+"</b> "+(S.quizPerfect[c.id]?"🏆":"")+"</p>":"")+
+      "<p style='margin-top:12px'><button class='btn ok' onclick='startQuiz(\""+c.id+"\")'>🚀 Commencer le quiz</button></p></div>";
+  }
+  else {
+    h += "<div class='qbox'><div style='font-size:2em'>🧩</div><p class='sub'>"+c.enigmes.length+" énigme(s) à trouver — 20 XP chacune la première fois.</p>"+
+      "<p style='margin-top:12px'><button class='btn ok' onclick='startEnigmes(\""+c.id+"\")'>🔍 Découvrir les énigmes</button></p></div>";
+  }
+  document.getElementById("page-chapter").innerHTML = h;
+}
+
+/* ---------- Quiz ---------- */
+let QZ = null;
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function startQuiz(chId){
+  const {chapter:c} = findChapter(chId);
+  QZ = {chId, i:0, score:0, results:[], items: shuffle(c.quiz).map(q=>{
+    const idx = shuffle([0,1,2,3]);
+    return {q:q.q, e:q.e, opts: idx.map(k=>q.c[k]), a: idx.indexOf(q.a)};
+  })};
+  go("quiz"); renderQuizQ();
+}
+function renderQuizQ(){
+  const q = QZ.items[QZ.i], n = QZ.items.length;
+  let dots = "<div class='progress-quiz'>";
+  for(let i=0;i<n;i++){
+    let cls = "dot";
+    if(QZ.results[i]===true) cls+=" ok"; else if(QZ.results[i]===false) cls+=" ko"; else if(i===QZ.i) cls+=" now";
+    dots += "<span class='"+cls+"'></span>";
+  }
+  dots += "</div>";
+  let h = "<button class='btn ghost' onclick=\"if(confirm('Abandonner le quiz ?'))openChapter('"+QZ.chId+"','quiz')\">✖ Quitter</button>"+dots;
+  h += "<div class='qbox'><div class='mut'>Question "+(QZ.i+1)+" / "+n+"</div><div class='q'>"+q.q+"</div><div class='opts'>";
+  q.opts.forEach((o,i)=>{ h += "<button class='opt' id='opt"+i+"' onclick='pickQuiz("+i+")'>"+esc(o)+"</button>"; });
+  h += "</div><div class='expl' id='expl'>"+q.e+"</div><div id='nextzone'></div></div>";
+  document.getElementById("page-quiz").innerHTML = h;
+}
+function pickQuiz(i){
+  const q = QZ.items[QZ.i];
+  const ok = (i===q.a);
+  QZ.results[QZ.i]=ok; if(ok) QZ.score++;
+  for(let k=0;k<q.opts.length;k++){
+    const b=document.getElementById("opt"+k); b.disabled=true;
+    if(k===q.a) b.classList.add("good");
+    else if(k===i) b.classList.add("bad");
+  }
+  const ex=document.getElementById("expl"); ex.style.display="block";
+  ex.style.borderLeftColor = ok?"#22c55e":"#ef4444";
+  document.getElementById("nextzone").innerHTML =
+    "<p style='margin-top:10px'><button class='btn' onclick='nextQuiz()'>"+(QZ.i+1<QZ.items.length?"Question suivante →":"Voir mon résultat 🏁")+"</button></p>";
+}
+function nextQuiz(){
+  QZ.i++;
+  if(QZ.i < QZ.items.length){ renderQuizQ(); }
+  else finishQuiz();
+}
+function finishQuiz(){
+  const n = QZ.items.length, sc = QZ.score;
+  const {chapter:c} = findChapter(QZ.chId);
+  const perfect = (sc===n);
+  const first = S.quizBest[QZ.chId]===undefined;
+  if(first || sc>S.quizBest[QZ.chId]) S.quizBest[QZ.chId]=sc;
+  if(perfect) S.quizPerfect[QZ.chId]=true;
+  let xp = sc*10 + (perfect?15:0);
+  saveState();
+  let h = "<div class='qbox center'><div style='font-size:2.6em'>"+(perfect?"🏆":(sc>=n*0.5?"🎉":"💪"))+"</div>";
+  h += "<div class='score-big'>"+sc+" / "+n+"</div>";
+  h += "<p class='sub'>"+(perfect?"PARFAIT ! Tu maîtrises ce chapitre !":(sc>=n*0.5?"Beau travail ! Retoche le cours et retente le sans-faute.":"C'est pas grave : relis le cours, puis réessaie, tu progresseras !"))+"</p>";
+  h += "<p style='margin:14px 0'><button class='btn' onclick='addXPAndHome("+xp+")'>Récupérer "+xp+" XP ⭐</button></p>";
+  h += "<button class='btn ghost' onclick=\"openChapter('"+QZ.chId+"','fiche')\">📖 Revoir le cours</button> ";
+  h += "<button class='btn ghost' onclick=\"startQuiz('"+QZ.chId+"')\">🔄 Rejouer</button>";
+  h += "</div>";
+  document.getElementById("page-quiz").innerHTML = h;
+  QZ.xpAwarded = false; QZ.xp = xp;
+}
+function addXPAndHome(xp){ addXP(xp); renderHome(); go("home"); }
+
+/* ---------- Énigmes ---------- */
+let EN = null;
+function norm(s){
+  return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9,;.\- ]/g," ").replace(/\s+/g," ").trim();
+}
+function startEnigmes(chId){
+  const {chapter:c} = findChapter(chId);
+  EN = {chId, i:0, items: shuffle(c.enigmes), solvedNow:0};
+  renderEnigme();
+}
+function renderEnigme(){
+  const e = EN.items[EN.i];
+  let h = "<button class='btn ghost' onclick=\"openChapter('"+EN.chId+"','enig')\">← Énigmes</button>";
+  h += "<h1>🧩 Énigme "+(EN.i+1)+" / "+EN.items.length+"</h1>";
+  h += "<div class='qbox'><div class='q'>🕵️ "+esc(e.q)+"</div>";
+  h += "<p style='margin:14px 0'><button class='btn warn' onclick=\"document.getElementById('hint').style.display='block'\">💡 Indice</button></p>";
+  h += "<div class='expl' id='hint' style='border-left-color:#f59e0b'>"+esc(e.hint)+"</div>";
+  h += "<p style='margin:14px 0'><input type='text' id='eninput' placeholder='Ta réponse...' onkeydown=\"if(event.key==='Enter')checkEnigme()\"> </p>";
+  h += "<button class='btn ok' onclick='checkEnigme()'>Vérifier ✅</button> <span id='enback'></span>";
+  h += "<div class='expl' id='enres'></div></div>";
+  document.getElementById("page-chapter").innerHTML = h;
+  document.getElementById("eninput").focus();
+}
+function checkEnigme(){
+  const e = EN.items[EN.i];
+  const u = norm(document.getElementById("eninput").value);
+  const res = document.getElementById("enres");
+  if(!u){ toast("Écris une réponse d'abord ! ✏️", true); return; }
+  let ok = false;
+  for(const a of e.ans){ const na=norm(a); if(u===na || (na.length>2 && na.includes(u)) || (u.length>2 && u.includes(na))) { ok=true; break; } }
+  res.style.display="block";
+  if(ok){
+    EN.solvedNow++;
+    const fid = EN.chId+"#"+(EN.srcIdx!==undefined?EN.srcIdx:EN.i);
+    let xp = 20;
+    if(!S.enigmesFound[fid]){ S.enigmesFound[fid]=true; } else { xp = 5; }
+    saveState();
+    res.innerHTML = "🎉 <b>Bonne réponse !</b> +" + xp + " XP";
+    res.style.borderLeftColor = "#22c55e";
+    addXP(xp);
+    document.getElementById("enback").innerHTML = EN.i+1<EN.items.length ?
+      "<button class='btn' onclick='EN.i++;renderEnigme()'>Énigme suivante →</button>" :
+      "<button class='btn' onclick='renderHome();go(\"home\")'>🏠 Retour à l'accueil</button>";
+  } else {
+    res.innerHTML = "🤔 Pas encore... Réessaie, ou demande l'indice 💡";
+    res.style.borderLeftColor = "#ef4444";
+  }
+}
+function randomEnigme(){
+  const all = [];
+  for(const d of DATA){ for(const c of d.chapters){ for(let i=0;i<c.enigmes.length;i++) all.push({chId:c.id, i}); } }
+  const pick = all[Math.floor(Math.random()*all.length)];
+  EN = {chId:pick.chId, i:0, srcIdx:pick.i, items:[findChapter(pick.chId).chapter.enigmes[pick.i]], solvedNow:0};
+  go("chapter"); renderEnigme();
+}
+
+/* ---------- Calcul express (60 s) ---------- */
+let SP = null;
+function ri(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function fmt(x){ return String(x).replace(".", ","); }
+function genSpeed(){
+  const t = pick(["add","sub","mul","mul10","pct","frac","carre","rel","divby"]);
+  let q, ans;
+  if(t==="add"){ const a=ri(3,49), b=ri(3,49); q=a+" + "+b; ans=a+b; }
+  else if(t==="sub"){ const a=ri(10,60), b=ri(2,a-1); q=a+" − "+b; ans=a-b; }
+  else if(t==="mul"){ const a=ri(2,9), b=ri(2,9); q=a+" × "+b; ans=a*b; }
+  else if(t==="mul10"){ const a=ri(2,9), m=pick([10,100]); q=a+" × "+m; ans=a*m; }
+  else if(t==="pct"){ const p=pick([5,10,20,25,50]); let n=pick([2,4,6,8,10,12,14])*10; ans=p*n/100; q=p+" % de "+n; }
+  else if(t==="frac"){ const den=pick([2,3,4,5]); const k=den*ri(2,9); const num=den===2?1:(den===3?2:pick([1,3])); q=num+"/"+den+" de "+k; ans=k*num/den; }
+  else if(t==="carre"){ const a=ri(2,12); q=a+"²"; ans=a*a; }
+  else if(t==="rel"){ let a=ri(-12,12), b=ri(-12,12); if(a===0&&b===0) b=5; q=a+" + ("+b+")"; ans=a+b; }
+  else { const b=ri(2,9), k=ri(2,9); const c=b*k; q=c+" ÷ "+b; ans=k; }
+  const opts = new Set([ans]);
+  let guard=0;
+  while(opts.size<4 && guard++<50){
+    let d = ans + pick([-10,-3,-2,-1,1,2,3,10]) * (ans>20?2:1);
+    if(d<0) d = ans + ri(1,9);
+    if(d!==ans) opts.add(d);
+  }
+  while(opts.size<4) opts.add(ans+opts.size*7+1);
+  const arr = shuffle([...opts]);
+  return {q, ans, arr};
+}
+function startSpeed(){
+  SP = {time:60, score:0, streak:0, timer:null};
+  go("speed"); nextSpeedQ();
+  SP.timer = setInterval(()=>{
+    SP.time--;
+    const el=document.getElementById("sp-time");
+    if(el){ el.textContent=SP.time+" s"; el.style.color = SP.time<=10?"#ef4444":"#fbbf24"; }
+    if(SP.time<=0) endSpeed();
+  },1000);
+}
+function nextSpeedQ(){
+  if(!SP) return;
+  const g = genSpeed(); SP.cur = g;
+  let h = "<div class='hpwrap center'><div class='timer' id='sp-time'>"+SP.time+" s</div><div class='mut'>Score : <b>"+SP.score+"</b> • Série : "+SP.streak+" 🔥</div></div>";
+  h += "<div class='qbox'><div class='q center' style='font-size:1.8em'>"+g.q+" = ?</div><div class='opts'>";
+  g.arr.forEach((o)=>{ h += "<button class='opt' onclick='pickSpeed("+o+", this)'>"+fmt(o)+"</button>"; });
+  h += "</div></div>";
+  document.getElementById("page-speed").innerHTML = h;
+}
+function pickSpeed(v, btn){
+  if(!SP) return;
+  const ok = (v===SP.cur.ans);
+  document.querySelectorAll("#page-speed .opt").forEach(b=>b.disabled=true);
+  btn.classList.add(ok?"good":"bad");
+  if(ok){ SP.score++; SP.streak++; toast("+1 ⚡"); }
+  else { SP.streak=0; toast("Raté ! C'était "+fmt(SP.cur.ans), true); }
+  setTimeout(nextSpeedQ, ok?250:800);
+}
+function endSpeed(){
+  clearInterval(SP.timer);
+  const sc = SP.score; SP=null;
+  const rec = sc > S.speedBest;
+  if(rec) S.speedBest = sc;
+  saveState();
+  const xp = sc*2;
+  let h = "<div class='qbox center'><div style='font-size:2.6em'>⏱️</div>";
+  h += "<div class='score-big'>"+sc+" pts</div>";
+  h += "<p class='sub'>"+(rec?"🏆 NOUVEAU RECORD !":("Record actuel : "+S.speedBest+" pts"))+"</p>";
+  h += "<p style='margin:14px 0'><button class='btn' onclick='addXPAndHome("+xp+")'>Récupérer "+xp+" XP ⭐</button></p>";
+  h += "<button class='btn ghost' onclick='startSpeed()'>🔄 Rejouer</button> ";
+  h += "<button class='btn ghost' onclick='renderHome();go(\"home\")'>🏠 Accueil</button></div>";
+  document.getElementById("page-speed").innerHTML = h;
+}
+
+/* ---------- Bataille Maths ---------- */
+let BT = null;
+function allQuiz(){
+  const out=[];
+  for(const d of DATA){ for(const c of d.chapters){ for(const q of c.quiz){ out.push({q, ch:c.title}); } } }
+  return out;
+}
+const MONSTERS = ["👾 Gobelin des Calculs","🐉 Dragon des Fractions","🤖 Robo-Négatif","👻 Fantôme des Angles","🧟 Zombie des Volumes","🕷️ Arachnée des Proportions"];
+function startBattle(){
+  BT = {php:100, mhp:100, mon:pick(MONSTERS), q:null, timer:null};
+  go("battle"); nextBattleQ();
+}
+function nextBattleQ(){
+  if(!BT) return;
+  clearInterval(BT.timer);
+  const bank = allQuiz();
+  const src = pick(bank).q;
+  const idx = shuffle([0,1,2,3]);
+  BT.q = {q:src.q, e:src.e, opts: idx.map(k=>src.c[k]), a: idx.indexOf(src.a)};
+  BT.time = 30;
+  renderBattle();
+  BT.timer = setInterval(()=>{
+    BT.time--;
+    const el=document.getElementById("bt-time");
+    if(el) el.textContent = BT.time+" s";
+    if(BT.time<=0){ monsterAttacks("⏰ Trop lent !"); }
+  },1000);
+}
+function renderBattle(){
+  let h = "<div class='hpwrap'><div style='display:flex;justify-content:space-between;align-items:center'><b>"+BT.mon+"</b><span class='timer' id='bt-time' style='font-size:1.1em'>"+BT.time+" s</span></div>"+
+    "<div class='hpbar mon'><i style='width:"+BT.mhp+"%'></i></div>"+
+    "<div class='mut'>PV du monstre : "+BT.mhp+"/100</div><hr style='border-color:#334155;margin:10px 0'>"+
+    "<b>Toi</b><div class='hpbar jou'><i style='width:"+BT.php+"%'></i></div>"+
+    "<div class='mut'>Tes PV : "+BT.php+"/100</div></div>";
+  h += "<div class='qbox'><div class='q'>"+BT.q.q+"</div><div class='opts'>";
+  BT.q.opts.forEach((o,i)=>{ h += "<button class='opt' id='bopt"+i+"' onclick='pickBattle("+i+")'>"+esc(o)+"</button>"; });
+  h += "</div><div class='expl' id='btexpl'>"+BT.q.e+"</div><div id='btnext'></div></div>";
+  document.getElementById("page-battle").innerHTML = h;
+}
+function monsterAttacks(msg){
+  clearInterval(BT.timer);
+  BT.php -= 15;
+  document.querySelectorAll("#page-battle .opt").forEach(b=>b.disabled=true);
+  const ex=document.getElementById("btexpl"); ex.style.display="block"; ex.style.borderLeftColor="#ef4444";
+  if(BT.php<=0){ endBattle(false); return; }
+  toast(msg+" "+BT.mon+" inflige 15 dégâts !", true);
+  renderBattleBars();
+  document.getElementById("btnext").innerHTML = "<p style='margin-top:10px'><button class='btn' onclick='nextBattleQ()'>Contre-attaque !</button></p>";
+}
+function renderBattleBars(){
+  const bars = document.querySelectorAll(".hpbar");
+  if(bars[0]) bars[0].firstElementChild.style.width = Math.max(0,BT.mhp)+"%";
+  if(bars[1]) bars[1].firstElementChild.style.width = Math.max(0,BT.php)+"%";
+}
+function pickBattle(i){
+  if(!BT) return;
+  clearInterval(BT.timer);
+  const ok = (i===BT.q.a);
+  document.querySelectorAll("#page-battle .opt").forEach(b=>b.disabled=true);
+  document.getElementById("bopt"+BT.q.a).classList.add("good");
+  if(!ok) document.getElementById("bopt"+i).classList.add("bad");
+  const ex=document.getElementById("btexpl"); ex.style.display="block";
+  if(ok){
+    BT.mhp -= 20;
+    ex.style.borderLeftColor="#22c55e";
+    ex.innerHTML = "⚔️ <b>Coup porté ! 20 dégâts.</b><br>"+BT.q.e;
+    renderBattleBars();
+    if(BT.mhp<=0){ endBattle(true); return; }
+    document.getElementById("btnext").innerHTML = "<p style='margin-top:10px'><button class='btn' onclick='nextBattleQ()'>Nouvelle question</button></p>";
+  } else {
+    monsterAttacks("❌ Raté !");
+  }
+}
+function endBattle(won){
+  clearInterval(BT.timer);
+  let xp = 0, h = "<div class='qbox center'>";
+  if(won){
+    S.battleWins = (S.battleWins||0)+1; xp = 40;
+    h += "<div style='font-size:3em'>🏆</div><h2>"+BT.mon+" est vaincu !</h2><p class='sub'>Bien joué, champion ! +"+xp+" XP</p>";
+  } else {
+    xp = 10;
+    h += "<div style='font-size:3em'>💀</div><h2>"+BT.mon+" t'a eu cette fois...</h2><p class='sub'>Tu gagnes quand même "+xp+" XP pour ta vaillance. Retente ta chance !</p>";
+  }
+  saveState(); BT=null;
+  h += "<p style='margin:14px 0'><button class='btn' onclick='addXPAndHome("+xp+")'>Récupérer "+xp+" XP ⭐</button></p>";
+  h += "<button class='btn ghost' onclick='startBattle()'>🔄 Revanche</button> ";
+  h += "<button class='btn ghost' onclick='renderHome();go(\"home\")'>🏠 Accueil</button></div>";
+  document.getElementById("page-battle").innerHTML = h;
+}
+
+/* ---------- Démarrage ---------- */
+updateStreak();
+renderHeader();
+renderHome();
+go("home");
+</script>
+</body>
+</html>
